@@ -1,16 +1,16 @@
-&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;uz&quot;&gt;
-&lt;head&gt;
-&lt;meta charset=&quot;UTF-8&quot;&gt;
-&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
-&lt;title&gt;UstaTop P22 — interaktiv prototip&lt;/title&gt;
-&lt;style&gt;
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UstaTop P22 — interaktiv prototip</title>
+<style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#fdf8ec;--card:#fffcf4;--ink:#1f2a24;--mut:#4f4a3d;--line:#d9cba8;--g:#059669;--red:#dc2626;--reds:#fee2e2;--ambs:#fef3c7;--amb:#92400e;--bl:#1d4ed8}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-:root[data-theme=&quot;dark&quot;]{color-scheme:dark;--bg:#14110c;--card:#1f1b14;--ink:#f5efe0;--mut:#cbbfa4;--line:#4a4132;--reds:#4a1d1d;--ambs:#4a3410;--amb:#fcd34d;--bl:#93c5fd}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14110c;--card:#1f1b14;--ink:#f5efe0;--mut:#cbbfa4;--line:#4a4132;--reds:#4a1d1d;--ambs:#4a3410;--amb:#fcd34d;--bl:#93c5fd}
 *{box-sizing:border-box;margin:0;padding:0}
-body{--gs:color-mix(in srgb,var(--g) 14%,var(--card));background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,sans-serif}
-body::before{content:&quot;&quot;;position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+body{--gs:color-mix(in srgb,var(--g) 14%,var(--card));background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
 button,input,select,textarea{font:inherit;color:inherit}
 .w{max-width:1040px;margin:0 auto;padding:0 16px}
 header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:9}
@@ -63,21 +63,21 @@ h1{font-size:22px;margin:4px 0 12px}h2{font-size:17px;margin:18px 0 10px}
 #toast.on{opacity:1}
 a{color:var(--g);font-weight:700;text-decoration:none}
 :focus-visible{outline:3px solid var(--g);outline-offset:2px}
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;header&gt;&lt;div class=&quot;w nav&quot;&gt;
-  &lt;div class=&quot;logo&quot; id=&quot;logoHome&quot;&gt;UstaTop · P22&lt;/div&gt;&lt;nav class=&quot;row&quot; id=&quot;nav&quot;&gt;&lt;/nav&gt;
-  &lt;select class=&quot;role&quot; id=&quot;role&quot; aria-label=&quot;Rol&quot;&gt;&lt;option value=&quot;c&quot;&gt;Rol: Buyurtmachi&lt;/option&gt;&lt;option value=&quot;m&quot;&gt;Rol: Mutaxassis&lt;/option&gt;&lt;option value=&quot;a&quot;&gt;Rol: Admin&lt;/option&gt;&lt;/select&gt;
-  &lt;button class=&quot;nb&quot; id=&quot;theme&quot; aria-label=&quot;Kunduzgi yoki tungi rejim&quot;&gt;🌙 Tungi&lt;/button&gt;
-&lt;/div&gt;&lt;/header&gt;
-&lt;main&gt;&lt;div class=&quot;w&quot; id=&quot;root&quot;&gt;&lt;/div&gt;&lt;/main&gt;
-&lt;div id=&quot;ovh&quot;&gt;&lt;/div&gt;&lt;div id=&quot;toast&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
-&lt;script&gt;
-&quot;use strict&quot;;
-const SL=[&quot;09:00–11:00&quot;,&quot;11:00–13:00&quot;,&quot;14:00–16:00&quot;,&quot;16:00–18:00&quot;];
-const ACT=[&quot;Tasdiqlandi&quot;,&quot;Jarayonda&quot;,&quot;Tasdiqlash kutilmoqda&quot;];
-const CLS={&quot;Tasdiqlandi&quot;:&quot;g&quot;,&quot;Jarayonda&quot;:&quot;y&quot;,&quot;Tasdiqlash kutilmoqda&quot;:&quot;y&quot;,&quot;Bajarildi&quot;:&quot;bl&quot;,&quot;Nizoli&quot;:&quot;r&quot;,&quot;Bekor qilindi&quot;:&quot;b&quot;};
+</style>
+</head>
+<body>
+<header><div class="w nav">
+  <div class="logo" id="logoHome">UstaTop · P22</div><nav class="row" id="nav"></nav>
+  <select class="role" id="role" aria-label="Rol"><option value="c">Rol: Buyurtmachi</option><option value="m">Rol: Mutaxassis</option><option value="a">Rol: Admin</option></select>
+  <button class="nb" id="theme" aria-label="Kunduzgi yoki tungi rejim">🌙 Tungi</button>
+</div></header>
+<main><div class="w" id="root"></div></main>
+<div id="ovh"></div><div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const SL=["09:00–11:00","11:00–13:00","14:00–16:00","16:00–18:00"];
+const ACT=["Tasdiqlandi","Jarayonda","Tasdiqlash kutilmoqda"];
+const CLS={"Tasdiqlandi":"g","Jarayonda":"y","Tasdiqlash kutilmoqda":"y","Bajarildi":"bl","Nizoli":"r","Bekor qilindi":"b"};
 
 const $=s=>document.querySelector(s);
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -92,7 +92,6 @@ const mask=p=>p.slice(0,7)+" *** ** "+p.slice(-2);
 const tel=p=>"tel:+"+digits(p);
 const fmtPhone=ph=>"+"+ph.replace(/^(\d{3})(\d{2})(\d{3})(\d{2})(\d{2})$/,"$1 $2 $3 $4 $5");
 
-/* ---- Ma’lumotlar bazasi (localStorage, Q02) ---- */
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 let DEV=ld("p22dev",null);if(!DEV){DEV="d"+Math.random().toString(36).slice(2,10);try{localStorage.setItem("p22dev",JSON.stringify(DEV))}catch{}}
 
@@ -163,10 +162,9 @@ let APP={name:"",phone:"+998 ",cat:"",dis:[],exp:"",price:"",pin:"",bio:"",errs:
 const log=a=>{DB.audit.unshift({t:Date.now(),r:S.role,a});DB.audit.length=Math.min(DB.audit.length,40)};
 const note=(who,txt)=>{DB.notes.unshift({t:Date.now(),who,txt});DB.notes.length=Math.min(DB.notes.length,30)};
 
-/* ---- Qoidalar ---- */
 const SP=id=>DB.sp.find(s=>s.id===id);
-const vis=s=>s.ver&&s.st==="active"; // B07
-const taken=(sid,k,i)=>DB.orders.some(o=>o.sid===sid&&o.date===k&&o.slot===i&&ACT.includes(o.status)); // B01
+const vis=s=>s.ver&&s.st==="active";
+const taken=(sid,k,i)=>DB.orders.some(o=>o.sid===sid&&o.date===k&&o.slot===i&&ACT.includes(o.status));
 const shut=(sid,k,i)=>(DB.blocks[sid+"|"+k]||[]).includes(i);
 const past=(k,i)=>start(k,i)<=new Date();
 const sstate=(sid,k,i)=>past(k,i)?"o‘tgan":taken(sid,k,i)?"Band":shut(sid,k,i)?"Yopiq":"Bo‘sh";
@@ -174,7 +172,7 @@ const free=(sid,k,i)=>sstate(sid,k,i)==="Bo‘sh";
 const rv=id=>DB.reviews.filter(v=>v.sid===id&&!v.hide);
 const rate=id=>{const r=rv(id);return r.length?r.reduce((a,v)=>a+v.stars,0)/r.length:0};
 const rtxt=id=>rate(id)?rate(id).toFixed(1)+" ★ ("+rv(id).length+")":"yangi";
-const canCancel=o=>start(o.date,o.slot)-Date.now()>=2*3600e3; // B04
+const canCancel=o=>start(o.date,o.slot)-Date.now()>=2*3600e3;
 
 function nextFreeDay(sid,skipDate){
   for(let d=0;d<7;d++){const k=addD(d);if(k===skipDate)continue;if(SL.some((_,i)=>free(sid,k,i)))return k}
@@ -188,34 +186,33 @@ function suggest(sid,dis,cat){
 }
 const TS=[];
 
-/* ---- Ko‘rinishlar ---- */
 function steps(){const n={catalog:1,profile:1,form:2,result:3}[S.view];if(!n)return"";
-  return `<div class="steps">${["1. Tanlash","2. Ariza","3. Natija"].map((t,i)=>`<span class="st ${i+1===n?"on":""}">${t}&lt;/span&gt;`).join("")}</div>`}
+  return `<div class="steps">${["1. Tanlash","2. Ariza","3. Natija"].map((t,i)=>`<span class="st ${i+1===n?"on":""}">${t}</span>`).join("")}</div>`}
 const opt=(arr,v,first)=>(first!==undefined?`<option value="">${first}</option>`:"")+arr.map(x=>`<option ${x===v?"selected":""}>${esc(x)}</option>`).join("");
-const dtabs=()=>`<div class="row" style="margin:8px 0">${Array.from({length:7},(_,i)=>addD(i)).map(k=>`<button class="dt ${S.date===k?"on":""}" data-d="${k}">${lab(k)}&lt;/button&gt;`).join("")}</div>`;
+const dtabs=()=>`<div class="row" style="margin:8px 0">${Array.from({length:7},(_,i)=>addD(i)).map(k=>`<button class="dt ${S.date===k?"on":""}" data-d="${k}">${lab(k)}</button>`).join("")}</div>`;
 
 function catalog(){
   const f=S.f;let L=DB.sp.filter(s=>S.role==="a"||vis(s));
   L=L.filter(s=>(!f.cat||s.cats.includes(f.cat))&&(!f.dis||s.dis.includes(f.dis))&&(!f.min||s.price>=+f.min)&&(!f.max||s.price<=+f.max)&&rate(s.id)>=+f.minR&&(!f.ver||s.ver)&&(!f.today||SL.some((_,i)=>free(s.id,addD(0),i))));
   L.sort((a,b)=>f.sort==="p"?a.price-b.price:f.sort==="e"?b.exp-a.exp:rate(b.id)-rate(a.id));
-  return `<div class="row sp"><h1>Mutaxassislar katalogi</h1>${S.role==="c"?`&lt;button class=&quot;btn&quot; data-go=&quot;apply&quot;&gt;+ Usta sifatida ariza topshirish&lt;/button&gt;`:""}&lt;/div&gt;
-  &lt;div class=&quot;fl&quot;&gt;
-  &lt;div&gt;&lt;label&gt;Xizmat toifasi&lt;/label&gt;&lt;select data-fl=&quot;cat&quot;&gt;${opt(DB.cats,f.cat,&quot;Barchasi&quot;)}&lt;/select&gt;&lt;/div&gt;
-  &lt;div&gt;&lt;label&gt;Tuman&lt;/label&gt;&lt;select data-fl=&quot;dis&quot;&gt;${opt(DB.dis,f.dis,&quot;Barchasi&quot;)}&lt;/select&gt;&lt;/div&gt;
-  &lt;div&gt;&lt;label&gt;Narx (dan, so‘m)&lt;/label&gt;&lt;input data-fl=&quot;min&quot; type=&quot;number&quot; min=&quot;0&quot; step=&quot;10000&quot; value=&quot;${esc(f.min)}&quot; placeholder=&quot;Masalan 60000&quot;&gt;&lt;/div&gt;
-  &lt;div&gt;&lt;label&gt;Narx (gacha, so‘m)&lt;/label&gt;&lt;input data-fl=&quot;max&quot; type=&quot;number&quot; min=&quot;0&quot; step=&quot;10000&quot; value=&quot;${esc(f.max)}&quot; placeholder=&quot;Masalan 150000&quot;&gt;&lt;/div&gt;
-  &lt;div&gt;&lt;label&gt;Reyting&lt;/label&gt;&lt;select data-fl=&quot;minR&quot;&gt;${[[&quot;0&quot;,&quot;Hammasi&quot;],[&quot;3&quot;,&quot;3+ ★&quot;],[&quot;4&quot;,&quot;4+ ★&quot;],[&quot;4.5&quot;,&quot;4.5+ ★&quot;]].map(([v,t])=&gt;`&lt;option value=&quot;${v}&quot; ${f.minR===v?&quot;selected&quot;:&quot;&quot;}&gt;${t}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;&lt;/div&gt;
-  &lt;div&gt;&lt;label&gt;Saralash&lt;/label&gt;&lt;select data-fl=&quot;sort&quot;&gt;${[[&quot;r&quot;,&quot;Reyting&quot;],[&quot;p&quot;,&quot;Narx ↑&quot;],[&quot;e&quot;,&quot;Tajriba&quot;]].map(([v,t])=&gt;`&lt;option value=&quot;${v}&quot; ${f.sort===v?&quot;selected&quot;:&quot;&quot;}&gt;${t}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;&lt;/div&gt;
-  &lt;label class=&quot;row&quot;&gt;&lt;input type=&quot;checkbox&quot; data-fl=&quot;ver&quot; style=&quot;width:auto&quot; ${f.ver?&quot;checked&quot;:&quot;&quot;}&gt;✔ Tasdiqlangan&lt;/label&gt;
-  &lt;label class=&quot;row&quot;&gt;&lt;input type=&quot;checkbox&quot; data-fl=&quot;today&quot; style=&quot;width:auto&quot; ${f.today?&quot;checked&quot;:&quot;&quot;}&gt;Bugun bo‘sh vaqt bor&lt;/label&gt;&lt;/div&gt;
-  &lt;p class=&quot;mut&quot; style=&quot;margin-bottom:10px&quot;&gt;Topildi: ${L.length}. Katalogda faqat admin tasdiqlagan va faol mutaxassislar chiqadi (B07).&lt;/p&gt;
-  ${L.length?`&lt;div class=&quot;grid&quot;&gt;${L.map(s=&gt;{const fc=SL.filter((_,i)=&gt;free(s.id,addD(0),i)).length;
-  return `&lt;article class=&quot;c&quot;&gt;&lt;div class=&quot;row sp&quot;&gt;&lt;b&gt;${esc(s.n)}&lt;/b&gt;&lt;span&gt;${s.ver?&quot;✔&quot;:&quot;&quot;} ${rtxt(s.id)}&lt;/span&gt;&lt;/div&gt;
-  &lt;div class=&quot;mut&quot;&gt;${s.cats.map(esc).join(&quot;, &quot;)} · ${s.exp} yil tajriba&lt;/div&gt;&lt;div&gt;${s.dis.map(d=&gt;`&lt;span class=&quot;tag&quot;&gt;${esc(d)}&lt;/span&gt;`).join(&quot;&quot;)}&lt;/div&gt;
-  ${s.st!==&quot;active&quot;?`&lt;span class=&quot;tag r&quot;&gt;to‘xtatilgan&lt;/span&gt;`:&quot;&quot;}${!s.ver?`&lt;span class=&quot;tag y&quot;&gt;tasdiqlanmagan&lt;/span&gt;`:&quot;&quot;}
-  &lt;div class=&quot;row sp&quot;&gt;&lt;b&gt;${money(s.price)} dan&lt;/b&gt;&lt;span class=&quot;mut&quot;&gt;Bugun bo‘sh: ${fc}&lt;/span&gt;&lt;/div&gt;
-  &lt;button class=&quot;btn p&quot; data-prof=&quot;${s.id}&quot;&gt;Profil va vaqtlar&lt;/button&gt;&lt;/article&gt;`}).join(&quot;&quot;)}&lt;/div&gt;`
-  :`&lt;div class=&quot;c&quot;&gt;&lt;b&gt;Mos mutaxassis topilmadi.&lt;/b&gt;&lt;div class=&quot;mut&quot;&gt;Filtrlarni yumshating yoki boshqa tumanni tanlang.&lt;/div&gt;&lt;/div&gt;`}`;
+  return `<div class="row sp"><h1>Mutaxassislar katalogi</h1>${S.role==="c"?`<button class="btn" data-go="apply">+ Usta sifatida ariza topshirish</button>`:""}</div>
+  <div class="fl">
+  <div><label>Xizmat toifasi</label><select data-fl="cat">${opt(DB.cats,f.cat,"Barchasi")}</select></div>
+  <div><label>Tuman</label><select data-fl="dis">${opt(DB.dis,f.dis,"Barchasi")}</select></div>
+  <div><label>Narx (dan, so‘m)</label><input data-fl="min" type="number" min="0" step="10000" value="${esc(f.min)}" placeholder="Masalan 60000"></div>
+  <div><label>Narx (gacha, so‘m)</label><input data-fl="max" type="number" min="0" step="10000" value="${esc(f.max)}" placeholder="Masalan 150000"></div>
+  <div><label>Reyting</label><select data-fl="minR">${[["0","Hammasi"],["3","3+ ★"],["4","4+ ★"],["4.5","4.5+ ★"]].map(([v,t])=>`<option value="${v}" ${f.minR===v?"selected":""}>${t}</option>`).join("")}</select></div>
+  <div><label>Saralash</label><select data-fl="sort">${[["r","Reyting"],["p","Narx ↑"],["e","Tajriba"]].map(([v,t])=>`<option value="${v}" ${f.sort===v?"selected":""}>${t}</option>`).join("")}</select></div>
+  <label class="row"><input type="checkbox" data-fl="ver" style="width:auto" ${f.ver?"checked":""}>✔ Tasdiqlangan</label>
+  <label class="row"><input type="checkbox" data-fl="today" style="width:auto" ${f.today?"checked":""}>Bugun bo‘sh vaqt bor</label></div>
+  <p class="mut" style="margin-bottom:10px">Topildi: ${L.length}. Katalogda faqat admin tasdiqlagan va faol mutaxassislar chiqadi (B07).</p>
+  ${L.length?`<div class="grid">${L.map(s=>{const fc=SL.filter((_,i)=>free(s.id,addD(0),i)).length;
+  return `<article class="c"><div class="row sp"><b>${esc(s.n)}</b><span>${s.ver?"✔":""} ${rtxt(s.id)}</span></div>
+  <div class="mut">${s.cats.map(esc).join(", ")} · ${s.exp} yil tajriba</div><div>${s.dis.map(d=>`<span class="tag">${esc(d)}</span>`).join("")}</div>
+  ${s.st!=="active"?`<span class="tag r">to‘xtatilgan</span>`:""}${!s.ver?`<span class="tag y">tasdiqlanmagan</span>`:""}
+  <div class="row sp"><b>${money(s.price)} dan</b><span class="mut">Bugun bo‘sh: ${fc}</span></div>
+  <button class="btn p" data-prof="${s.id}">Profil va vaqtlar</button></article>`}).join("")}</div>`
+  :`<div class="c"><b>Mos mutaxassis topilmadi.</b><div class="mut">Filtrlarni yumshating yoki boshqa tumanni tanlang.</div></div>`}`;
 }
 
 function applyMaster(){
@@ -226,39 +223,39 @@ function applyMaster(){
   }
   const ae=k=>APP.errs[k]?`<div class="er">${esc(APP.errs[k])}</div>`:"";
   const af=(k,l,inner)=>`<div class="f ${APP.errs[k]?"e":""}"><label>${l}</label>${inner}${ae(k)}</div>`;
-  return `&lt;div class=&quot;row sp&quot;&gt;&lt;h1&gt;Usta sifatida ariza topshirish&lt;/h1&gt;&lt;button class=&quot;btn&quot; data-go=&quot;catalog&quot;&gt;← Katalog&lt;/button&gt;&lt;/div&gt;
-  &lt;p class=&quot;mut&quot; style=&quot;margin-bottom:12px&quot;&gt;Yangi mutaxassis arizasi darrov katalogga chiqmaydi — avval Admin panelida tasdiqlanadi (B07).&lt;/p&gt;
-  &lt;div class=&quot;c&quot;&gt;&lt;div class=&quot;two&quot;&gt;
-    ${af(&quot;name&quot;,&quot;F.I.Sh. *&quot;,`&lt;input data-ap=&quot;name&quot; value=&quot;${esc(APP.name)}&quot; maxlength=&quot;60&quot; placeholder=&quot;Masalan: Rustam Qodirov&quot;&gt;`)}
-    ${af(&quot;phone&quot;,&quot;Telefon (+998 XX XXX XX XX) *&quot;,`&lt;input data-ap=&quot;phone&quot; type=&quot;tel&quot; value=&quot;${esc(APP.phone)}&quot; maxlength=&quot;19&quot;&gt;`)}
-    ${af(&quot;cat&quot;,&quot;Asosiy xizmat toifasi *&quot;,`&lt;select data-ap=&quot;cat&quot;&gt;${opt(DB.cats,APP.cat,&quot;Tanlang&quot;)}&lt;/select&gt;`)}
-    ${af(&quot;exp&quot;,&quot;Tajriba (yil) *&quot;,`&lt;input data-ap=&quot;exp&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;50&quot; value=&quot;${esc(APP.exp)}&quot; placeholder=&quot;Masalan: 5&quot;&gt;`)}
-    ${af(&quot;price&quot;,&quot;Bazaviy xizmat narxi (so‘m) *&quot;,`&lt;input data-ap=&quot;price&quot; type=&quot;number&quot; min=&quot;10000&quot; step=&quot;5000&quot; value=&quot;${esc(APP.price)}&quot; placeholder=&quot;Masalan: 90000&quot;&gt;`)}
-    ${af(&quot;pin&quot;,&quot;Shaxsiy kirish PIN-kodi (4–6 raqam) *&quot;,`&lt;input data-ap=&quot;pin&quot; type=&quot;password&quot; maxlength=&quot;6&quot; value=&quot;${esc(APP.pin)}&quot; placeholder=&quot;Masalan: 2580&quot;&gt;`)}
-  &lt;/div&gt;
-  ${af(&quot;dis&quot;,&quot;Xizmat ko‘rsatadigan tumanlar (kamida 1 ta) *&quot;,`&lt;div class=&quot;chk-grid&quot;&gt;${DB.dis.map(d=&gt;`&lt;label class=&quot;chk-pill&quot;&gt;&lt;input type=&quot;checkbox&quot; data-apdis=&quot;${esc(d)}&quot; ${APP.dis.includes(d)?&quot;checked&quot;:&quot;&quot;}&gt;${esc(d)}&lt;/label&gt;`).join(&quot;&quot;)}&lt;/div&gt;`)}
-  ${af(&quot;bio&quot;,&quot;O‘zingiz va ish tajribangiz haqida (kamida 10 belgi) *&quot;,`&lt;textarea data-ap=&quot;bio&quot; rows=&quot;3&quot; maxlength=&quot;300&quot; placeholder=&quot;Qaysi ishlarni bajarasiz, qanday uskunalar bor?&quot;&gt;${esc(APP.bio)}&lt;/textarea&gt;`)}
-  &lt;button class=&quot;btn p&quot; data-a=&quot;submitapply&quot;&gt;Arizani yuborish&lt;/button&gt;&lt;/div&gt;`;
+  return `<div class="row sp"><h1>Usta sifatida ariza topshirish</h1><button class="btn" data-go="catalog">← Katalog</button></div>
+  <p class="mut" style="margin-bottom:12px">Yangi mutaxassis arizasi darrov katalogga chiqmaydi — avval Admin panelida tasdiqlanadi (B07).</p>
+  <div class="c"><div class="two">
+    ${af("name","F.I.Sh. *",`<input data-ap="name" value="${esc(APP.name)}" maxlength="60" placeholder="Masalan: Rustam Qodirov">`)}
+    ${af("phone","Telefon (+998 XX XXX XX XX) *",`<input data-ap="phone" type="tel" value="${esc(APP.phone)}" maxlength="19">`)}
+    ${af("cat","Asosiy xizmat toifasi *",`<select data-ap="cat">${opt(DB.cats,APP.cat,"Tanlang")}</select>`)}
+    ${af("exp","Tajriba (yil) *",`<input data-ap="exp" type="number" min="1" max="50" value="${esc(APP.exp)}" placeholder="Masalan: 5">`)}
+    ${af("price","Bazaviy xizmat narxi (so‘m) *",`<input data-ap="price" type="number" min="10000" step="5000" value="${esc(APP.price)}" placeholder="Masalan: 90000">`)}
+    ${af("pin","Shaxsiy kirish PIN-kodi (4–6 raqam) *",`<input data-ap="pin" type="password" maxlength="6" value="${esc(APP.pin)}" placeholder="Masalan: 2580">`)}
+  </div>
+  ${af("dis","Xizmat ko‘rsatadigan tumanlar (kamida 1 ta) *",`<div class="chk-grid">${DB.dis.map(d=>`<label class="chk-pill"><input type="checkbox" data-apdis="${esc(d)}" ${APP.dis.includes(d)?"checked":""}>${esc(d)}</label>`).join("")}</div>`)}
+  ${af("bio","O‘zingiz va ish tajribangiz haqida (kamida 10 belgi) *",`<textarea data-ap="bio" rows="3" maxlength="300" placeholder="Qaysi ishlarni bajarasiz, qanday uskunalar bor?">${esc(APP.bio)}</textarea>`)}
+  <button class="btn p" data-a="submitapply">Arizani yuborish</button></div>`;
 }
 
 function profile(){
   const s=SP(S.sid);if(!s)return catalog();
   const hasFreeToday=SL.some((_,i)=>free(s.id,S.date,i));
   const altDay=!hasFreeToday?nextFreeDay(s.id,S.date):null;
-  return `&lt;div class=&quot;row sp&quot;&gt;&lt;h1&gt;${esc(s.n)} ${s.ver?"✔":""}&lt;/h1&gt;&lt;button class=&quot;btn&quot; data-go=&quot;catalog&quot;&gt;← Katalog&lt;/button&gt;&lt;/div&gt;
-  &lt;div class=&quot;c&quot;&gt;&lt;div class=&quot;mut&quot;&gt;${s.cats.map(esc).join(&quot;, &quot;)} · ${s.exp} yil tajriba · ${rtxt(s.id)}&lt;/div&gt;
-  ${s.bio?`&lt;p style=&quot;margin-top:6px&quot;&gt;${esc(s.bio)}&lt;/p&gt;`:&quot;&quot;}
-  &lt;div style=&quot;margin:8px 0&quot;&gt;Xizmat hududi: ${s.dis.map(d=&gt;`&lt;span class=&quot;tag&quot;&gt;${esc(d)}&lt;/span&gt;`).join(&quot;&quot;)}&lt;/div&gt;
-  &lt;h2&gt;Xizmatlar va narxlar ro‘yxati (F02)&lt;/h2&gt;
-  &lt;div class=&quot;plist&quot;&gt;${(s.prices||[[&quot;Bazaviy xizmat&quot;,s.price]]).map(([nm,pr])=&gt;`&lt;div class=&quot;prow&quot;&gt;&lt;span&gt;${esc(nm)}&lt;/span&gt;&lt;b&gt;${money(pr)}&lt;/b&gt;&lt;/div&gt;`).join(&quot;&quot;)}&lt;/div&gt;
-  &lt;h2&gt;Portfolio namunalari (F02)&lt;/h2&gt;
-  &lt;div class=&quot;pf&quot;&gt;${(s.works||defaultWorks(s.cats[0])).map(([t,c1,c2,ic],idx)=&gt;`&lt;div class=&quot;pf-item&quot;&gt;${svgArt(c1,c2,ic,&quot;p&quot;+s.id+&quot;_&quot;+idx)}&lt;span&gt;${esc(t)}&lt;/span&gt;&lt;/div&gt;`).join(&quot;&quot;)}&lt;/div&gt;&lt;/div&gt;
-  &lt;div class=&quot;c&quot;&gt;&lt;h2 style=&quot;margin-top:0&quot;&gt;Bo‘sh vaqt jadvali&lt;/h2&gt;${dtabs()}
-  &lt;div class=&quot;sl&quot;&gt;${SL.map((t,i)=&gt;{const st=sstate(s.id,S.date,i);
-    return `&lt;button class=&quot;s ${st===&quot;Bo‘sh&quot;?&quot;ok&quot;:st===&quot;Yopiq&quot;?&quot;sh&quot;:&quot;&quot;}&quot; ${st===&quot;Bo‘sh&quot;?`data-pick=&quot;${i}&quot;`:&quot;disabled&quot;}&gt;${t} · ${st}&lt;/button&gt;`}).join(&quot;&quot;)}&lt;/div&gt;
-  ${!hasFreeToday?`&lt;div class=&quot;c warn&quot; style=&quot;margin-top:10px&quot;&gt;&lt;b&gt;Bu kunda bo‘sh slot qolmadi (Q05).&lt;/b&gt; ${altDay?`&lt;div class=&quot;row&quot; style=&quot;margin-top:6px&quot;&gt;&lt;span&gt;Eng yaqin bo‘sh kun: &lt;b&gt;${lab(altDay)}&lt;/b&gt;&lt;/span&gt;&lt;button class=&quot;btn p sm&quot; data-d=&quot;${altDay}&quot;&gt;Shu kunga o‘tish&lt;/button&gt;&lt;/div&gt;`:`&lt;div class=&quot;mut&quot;&gt;Keyingi 7 kunda bo‘sh vaqt topilmadi.&lt;/div&gt;`}&lt;/div&gt;`:`&lt;p class=&quot;mut&quot;&gt;Bo‘sh vaqtni bosing, ariza shakli ochiladi.&lt;/p&gt;`}
-  &lt;/div&gt;
-  &lt;div class=&quot;c&quot;&gt;&lt;h2 style=&quot;margin-top:0&quot;&gt;Sharhlar&lt;/h2&gt;${rv(s.id).map(v=&gt;`&lt;div style=&quot;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)&quot;&gt;&lt;div class=&quot;row sp&quot;&gt;&lt;span&gt;${&quot;★&quot;.repeat(v.stars)}&lt;/span&gt;&lt;span class=&quot;mut&quot;&gt;${esc(v.date||&quot;&quot;)}&lt;/span&gt;&lt;/div&gt;&lt;div&gt;${esc(v.text)}&lt;/div&gt;${v.reply?`&lt;div class=&quot;reply&quot;&gt;&lt;b&gt;${esc(s.n)} javobi:&lt;/b&gt; ${esc(v.reply)}&lt;/div&gt;`:&quot;&quot;}&lt;/div&gt;`).join(&quot;&quot;)||`&lt;span class=&quot;mut&quot;&gt;Hali sharh yo‘q.&lt;/span&gt;`}&lt;/div&gt;`;
+  return `<div class="row sp"><h1>${esc(s.n)} ${s.ver?"✔":""}</h1><button class="btn" data-go="catalog">← Katalog</button></div>
+  <div class="c"><div class="mut">${s.cats.map(esc).join(", ")} · ${s.exp} yil tajriba · ${rtxt(s.id)}</div>
+  ${s.bio?`<p style="margin-top:6px">${esc(s.bio)}</p>`:""}
+  <div style="margin:8px 0">Xizmat hududi: ${s.dis.map(d=>`<span class="tag">${esc(d)}</span>`).join("")}</div>
+  <h2>Xizmatlar va narxlar ro‘yxati (F02)</h2>
+  <div class="plist">${(s.prices||[["Bazaviy xizmat",s.price]]).map(([nm,pr])=>`<div class="prow"><span>${esc(nm)}</span><b>${money(pr)}</b></div>`).join("")}</div>
+  <h2>Portfolio namunalari (F02)</h2>
+  <div class="pf">${(s.works||defaultWorks(s.cats[0])).map(([t,c1,c2,ic],idx)=>`<div class="pf-item">${svgArt(c1,c2,ic,"p"+s.id+"_"+idx)}<span>${esc(t)}</span></div>`).join("")}</div></div>
+  <div class="c"><h2 style="margin-top:0">Bo‘sh vaqt jadvali</h2>${dtabs()}
+  <div class="sl">${SL.map((t,i)=>{const st=sstate(s.id,S.date,i);
+    return `<button class="s ${st==="Bo‘sh"?"ok":st==="Yopiq"?"sh":""}" ${st==="Bo‘sh"?`data-pick="${i}"`:"disabled"}>${t} · ${st}</button>`}).join("")}</div>
+  ${!hasFreeToday?`<div class="c warn" style="margin-top:10px"><b>Bu kunda bo‘sh slot qolmadi (Q05).</b> ${altDay?`<div class="row" style="margin-top:6px"><span>Eng yaqin bo‘sh kun: <b>${lab(altDay)}</b></span><button class="btn p sm" data-d="${altDay}">Shu kunga o‘tish</button></div>`:`<div class="mut">Keyingi 7 kunda bo‘sh vaqt topilmadi.</div>`}</div>`:`<p class="mut">Bo‘sh vaqtni bosing, ariza shakli ochiladi.</p>`}
+  </div>
+  <div class="c"><h2 style="margin-top:0">Sharhlar</h2>${rv(s.id).map(v=>`<div style="margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)"><div class="row sp"><span>${"★".repeat(v.stars)}</span><span class="mut">${esc(v.date||"")}</span></div><div>${esc(v.text)}</div>${v.reply?`<div class="reply"><b>${esc(s.n)} javobi:</b> ${esc(v.reply)}</div>`:""}</div>`).join("")||`<span class="mut">Hali sharh yo‘q.</span>`}</div>`;
 }
 
 const err=k=>F.errs[k]?`<div class="er">${esc(F.errs[k])}</div>`:"";
@@ -266,23 +263,23 @@ function form(){
   const s=SP(F.sid);
   const fl=(k,l,inner)=>`<div class="f ${F.errs[k]?"e":""}"><label>${l}</label>${inner}${err(k)}</div>`;
   return `<div class="row sp"><h1>Ariza: ${esc(s.n)}</h1><button class="btn" data-prof="${s.id}">← Profil</button></div>
-  ${F.resch?`&lt;div class=&quot;c bad&quot;&gt;Vaqtni ko‘chirish: ${esc(F.resch)}. Yangi buyurtma tasdiqlangach eskisi bekor qilinadi.&lt;/div&gt;`:""}
-  &lt;div class=&quot;c&quot;&gt;&lt;div class=&quot;two&quot;&gt;
-  ${fl(&quot;name&quot;,&quot;F.I.Sh.&quot;,`&lt;input data-f=&quot;name&quot; value=&quot;${esc(F.name)}&quot; maxlength=&quot;60&quot; autocomplete=&quot;name&quot;&gt;`)}
-  ${fl(&quot;phone&quot;,&quot;Telefon (+998 XX XXX XX XX)&quot;,`&lt;input data-f=&quot;phone&quot; type=&quot;tel&quot; value=&quot;${esc(F.phone)}&quot; maxlength=&quot;19&quot; autocomplete=&quot;tel&quot;&gt;`)}
-  ${fl(&quot;svc&quot;,&quot;Xizmat turi&quot;,`&lt;select data-f=&quot;svc&quot;&gt;${opt(s.cats,F.svc)}&lt;/select&gt;`)}
-  ${fl(&quot;dis&quot;,&quot;Tuman&quot;,`&lt;select data-f=&quot;dis&quot;&gt;${opt(DB.dis,F.dis,&quot;Tanlang&quot;)}&lt;/select&gt;`)}
-  ${fl(&quot;date&quot;,&quot;Sana&quot;,`&lt;select data-f=&quot;date&quot;&gt;${Array.from({length:7},(_,i)=&gt;addD(i)).map(k=&gt;`&lt;option value=&quot;${k}&quot; ${k===F.date?&quot;selected&quot;:&quot;&quot;}&gt;${lab(k)}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;`)}
-  ${fl(&quot;slot&quot;,&quot;Vaqt sloti&quot;,`&lt;select data-f=&quot;slot&quot;&gt;&lt;option value=&quot;&quot;&gt;Tanlang&lt;/option&gt;${SL.map((t,i)=&gt;{const st=sstate(s.id,F.date,i);return `&lt;option value=&quot;${i}&quot; ${F.slot===i?&quot;selected&quot;:&quot;&quot;} ${st!==&quot;Bo‘sh&quot;&amp;&amp;F.slot!==i?&quot;disabled&quot;:&quot;&quot;}&gt;${t} (${st})&lt;/option&gt;`}).join(&quot;&quot;)}&lt;/select&gt;`)}
-  &lt;/div&gt;
-  ${fl(&quot;addr&quot;,&quot;Aniq manzil&quot;,`&lt;input data-f=&quot;addr&quot; value=&quot;${esc(F.addr)}&quot; maxlength=&quot;120&quot; placeholder=&quot;Ko‘cha, uy, xonadon&quot;&gt;`)}
-  ${fl(&quot;desc&quot;,&quot;Muammo tavsifi&quot;,`&lt;textarea data-f=&quot;desc&quot; rows=&quot;3&quot; maxlength=&quot;400&quot; placeholder=&quot;Nima buzilgan? (kamida 10 belgi)&quot;&gt;${esc(F.desc)}&lt;/textarea&gt;`)}
-  &lt;div class=&quot;f&quot;&gt;&lt;label&gt;Muammo rasmi (F03 — ixtiyoriy)&lt;/label&gt;&lt;input type=&quot;file&quot; accept=&quot;image/*&quot; data-f=&quot;img&quot;&gt;
-  ${F.img?`&lt;div class=&quot;mut&quot;&gt;Yuklandi: ${esc(F.img)}&lt;/div&gt;`:&quot;&quot;}
-  ${F.imgData?`&lt;img class=&quot;thumb&quot; src=&quot;${F.imgData}&quot; alt=&quot;Yuklangan rasm&quot;&gt;`:&quot;&quot;}&lt;/div&gt;
-  &lt;div class=&quot;row&quot;&gt;&lt;b&gt;Taxminiy narx: ${money(s.price)}&lt;/b&gt;&lt;button class=&quot;btn p&quot; data-a=&quot;submit&quot; style=&quot;margin-left:auto&quot;&gt;Buyurtma berish&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
-  &lt;div class=&quot;c&quot;&gt;&lt;b&gt;🧪 Sinov (AC02, Q05)&lt;/b&gt;&lt;p class=&quot;mut&quot;&gt;Boshqa mijoz shu slotni siz yuborishdan oldin band qilgan holatni simulyatsiya qiling, so‘ng “Buyurtma berish” ni bosing.&lt;/p&gt;
-  &lt;button class=&quot;btn&quot; data-a=&quot;sim&quot;&gt;Slotni boshqa mijoz band qildi&lt;/button&gt;&lt;/div&gt;`;
+  ${F.resch?`<div class="c bad">Vaqtni ko‘chirish: ${esc(F.resch)}. Yangi buyurtma tasdiqlangach eskisi bekor qilinadi.</div>`:""}
+  <div class="c"><div class="two">
+  ${fl("name","F.I.Sh.",`<input data-f="name" value="${esc(F.name)}" maxlength="60" autocomplete="name">`)}
+  ${fl("phone","Telefon (+998 XX XXX XX XX)",`<input data-f="phone" type="tel" value="${esc(F.phone)}" maxlength="19" autocomplete="tel">`)}
+  ${fl("svc","Xizmat turi",`<select data-f="svc">${opt(s.cats,F.svc)}</select>`)}
+  ${fl("dis","Tuman",`<select data-f="dis">${opt(DB.dis,F.dis,"Tanlang")}</select>`)}
+  ${fl("date","Sana",`<select data-f="date">${Array.from({length:7},(_,i)=>addD(i)).map(k=>`<option value="${k}" ${k===F.date?"selected":""}>${lab(k)}</option>`).join("")}</select>`)}
+  ${fl("slot","Vaqt sloti",`<select data-f="slot"><option value="">Tanlang</option>${SL.map((t,i)=>{const st=sstate(s.id,F.date,i);return `<option value="${i}" ${F.slot===i?"selected":""} ${st!=="Bo‘sh"&&F.slot!==i?"disabled":""}>${t} (${st})</option>`}).join("")}</select>`)}
+  </div>
+  ${fl("addr","Aniq manzil",`<input data-f="addr" value="${esc(F.addr)}" maxlength="120" placeholder="Ko‘cha, uy, xonadon">`)}
+  ${fl("desc","Muammo tavsifi",`<textarea data-f="desc" rows="3" maxlength="400" placeholder="Nima buzilgan? (kamida 10 belgi)">${esc(F.desc)}</textarea>`)}
+  <div class="f"><label>Muammo rasmi (F03 — ixtiyoriy)</label><input type="file" accept="image/*" data-f="img">
+  ${F.img?`<div class="mut">Yuklandi: ${esc(F.img)}</div>`:""}
+  ${F.imgData?`<img class="thumb" src="${F.imgData}" alt="Yuklangan rasm">`:""}</div>
+  <div class="row"><b>Taxminiy narx: ${money(s.price)}</b><button class="btn p" data-a="submit" style="margin-left:auto">Buyurtma berish</button></div></div>
+  <div class="c"><b>🧪 Sinov (AC02, Q05)</b><p class="mut">Boshqa mijoz shu slotni siz yuborishdan oldin band qilgan holatni simulyatsiya qiling, so‘ng “Buyurtma berish” ni bosing.</p>
+  <button class="btn" data-a="sim">Slotni boshqa mijoz band qildi</button></div>`;
 }
 
 function result(){
@@ -293,59 +290,59 @@ function result(){
     <p>Aloqa: <a href="${tel(s.ph)}">${esc(s.ph)}</a> (faqat tasdiqlangan buyurtma uchun ochiladi, B05)</p>
     <div class="row" style="margin-top:10px"><button class="btn p" data-go="orders">Buyurtmalarim</button><button class="btn" data-go="catalog">Bosh sahifa (Katalog)</button></div></div>`}
   const al=r.alts;
-  return `&lt;div class=&quot;c bad&quot;&gt;&lt;span class=&quot;tag r&quot;&gt;Rad etildi&lt;/span&gt;&lt;h2 style=&quot;margin:6px 0&quot;&gt;${esc(r.reason)}&lt;/h2&gt;
-  &lt;p class=&quot;mut&quot;&gt;Ariza saqlanmadi. Kiritgan ma’lumotlaringiz formada turibdi (Q01).&lt;/p&gt;&lt;/div&gt;
-  &lt;div class=&quot;c&quot;&gt;&lt;b&gt;Taklif etiladigan variantlar&lt;/b&gt;
-  ${al.sl.length?`&lt;div class=&quot;sl&quot;&gt;${al.sl.map(([k,i])=&gt;`&lt;button class=&quot;s ok&quot; data-alts=&quot;${k}|${i}&quot;&gt;${lab(k)} · ${SL[i]}&lt;/button&gt;`).join(&quot;&quot;)}&lt;/div&gt;`:`&lt;p class=&quot;mut&quot;&gt;Keyingi 7 kunda bu mutaxassisda bo‘sh vaqt yo‘q.&lt;/p&gt;`}
-  ${al.ms.length?`&lt;div class=&quot;mut&quot;&gt;Shu tumandagi boshqa bo‘sh mutaxassislar:&lt;/div&gt;&lt;div class=&quot;sl&quot;&gt;${al.ms.map(m=&gt;`&lt;button class=&quot;s ok&quot; data-altm=&quot;${m.s.id}|${m.k}|${m.i}&quot;&gt;${esc(m.s.n)} · ${lab(m.k)} ${SL[m.i].slice(0,5)}&lt;/button&gt;`).join(&quot;&quot;)}&lt;/div&gt;`:&quot;&quot;}
-  &lt;button class=&quot;btn&quot; data-a=&quot;toform&quot;&gt;Formaga qaytish&lt;/button&gt;&lt;/div&gt;`;
+  return `<div class="c bad"><span class="tag r">Rad etildi</span><h2 style="margin:6px 0">${esc(r.reason)}</h2>
+  <p class="mut">Ariza saqlanmadi. Kiritgan ma’lumotlaringiz formada turibdi (Q01).</p></div>
+  <div class="c"><b>Taklif etiladigan variantlar</b>
+  ${al.sl.length?`<div class="sl">${al.sl.map(([k,i])=>`<button class="s ok" data-alts="${k}|${i}">${lab(k)} · ${SL[i]}</button>`).join("")}</div>`:`<p class="mut">Keyingi 7 kunda bu mutaxassisda bo‘sh vaqt yo‘q.</p>`}
+  ${al.ms.length?`<div class="mut">Shu tumandagi boshqa bo‘sh mutaxassislar:</div><div class="sl">${al.ms.map(m=>`<button class="s ok" data-altm="${m.s.id}|${m.k}|${m.i}">${esc(m.s.n)} · ${lab(m.k)} ${SL[m.i].slice(0,5)}</button>`).join("")}</div>`:""}
+  <button class="btn" data-a="toform">Formaga qaytish</button></div>`;
 }
 
 function orders(){
   const L=DB.orders.filter(o=>o.owner===DEV).sort((a,b)=>b.ts-a.ts),N=DB.notes.filter(n=>n.who==="c:"+DEV).slice(0,4);
   return `<h1>Mening buyurtmalarim</h1>`+(L.length?L.map(o=>{const s=SP(o.sid),rev=DB.reviews.some(v=>v.oc===o.code);
-   return `&lt;div class=&quot;c&quot;&gt;&lt;div class=&quot;row sp&quot;&gt;&lt;b&gt;${o.code}&lt;/b&gt;&lt;span class=&quot;tag ${CLS[o.status]}&quot;&gt;${o.status}&lt;/span&gt;&lt;/div&gt;
-   &lt;div&gt;${esc(s.n)} · ${lab(o.date)} · ${SL[o.slot]}&lt;/div&gt;&lt;div class=&quot;mut&quot;&gt;📍 ${esc(o.dis)}, ${esc(o.addr)} · ${money(o.price)}&lt;/div&gt;
-   ${o.imgData?`&lt;img class=&quot;thumb&quot; src=&quot;${o.imgData}&quot; alt=&quot;Muammo rasmi&quot;&gt;`:&quot;&quot;}
-   ${ACT.includes(o.status)?`&lt;div class=&quot;mut&quot;&gt;Usta: &lt;a href=&quot;${tel(s.ph)}&quot;&gt;${esc(s.ph)}&lt;/a&gt;&lt;/div&gt;`:&quot;&quot;}
-   ${o.reason?`&lt;div class=&quot;mut&quot;&gt;Sabab: ${esc(o.reason)}&lt;/div&gt;`:&quot;&quot;}
-   &lt;div class=&quot;row&quot; style=&quot;margin-top:8px&quot;&gt;
-   ${o.status===&quot;Tasdiqlash kutilmoqda&quot;?`&lt;button class=&quot;btn p&quot; data-a=&quot;confirm&quot; data-c=&quot;${o.code}&quot;&gt;✓ Bajarilganini tasdiqlash&lt;/button&gt;&lt;button class=&quot;btn d&quot; data-a=&quot;dispute&quot; data-c=&quot;${o.code}&quot;&gt;Shikoyat&lt;/button&gt;`:&quot;&quot;}
-   ${(o.status===&quot;Tasdiqlandi&quot;||o.status===&quot;Jarayonda&quot;)?(canCancel(o)?`&lt;button class=&quot;btn&quot; data-a=&quot;resch&quot; data-c=&quot;${o.code}&quot;&gt;Vaqtni ko‘chirish&lt;/button&gt;&lt;button class=&quot;btn d&quot; data-a=&quot;cancel&quot; data-c=&quot;${o.code}&quot;&gt;Bekor qilish&lt;/button&gt;`:`&lt;span class=&quot;mut&quot;&gt;Boshlanishiga 2 soatdan kam qolgan: bekor qilib bo‘lmaydi (B04).&lt;/span&gt;`):&quot;&quot;}
-   ${o.status===&quot;Bajarildi&quot;?(rev?`&lt;span class=&quot;tag&quot;&gt;Baholangan&lt;/span&gt;`:`&lt;button class=&quot;btn p&quot; data-a=&quot;review&quot; data-c=&quot;${o.code}&quot;&gt;Baho qoldirish&lt;/button&gt;`)+`&lt;button class=&quot;btn d&quot; data-a=&quot;dispute&quot; data-c=&quot;${o.code}&quot;&gt;Shikoyat&lt;/button&gt;`:&quot;&quot;}
-   &lt;/div&gt;&lt;/div&gt;`}).join(&quot;&quot;):`&lt;div class=&quot;c&quot;&gt;&lt;b&gt;Buyurtmalar yo‘q.&lt;/b&gt;&lt;div class=&quot;mut&quot;&gt;Katalogdan mutaxassis tanlang.&lt;/div&gt;&lt;/div&gt;`)
-   +(N.length?`&lt;h2&gt;Xabarnomalar&lt;/h2&gt;${N.map(n=&gt;`&lt;div class=&quot;c mut&quot;&gt;🔔 ${esc(n.txt)}&lt;/div&gt;`).join(&quot;&quot;)}`:&quot;&quot;);
+   return `<div class="c"><div class="row sp"><b>${o.code}</b><span class="tag ${CLS[o.status]}">${o.status}</span></div>
+   <div>${esc(s.n)} · ${lab(o.date)} · ${SL[o.slot]}</div><div class="mut">📍 ${esc(o.dis)}, ${esc(o.addr)} · ${money(o.price)}</div>
+   ${o.imgData?`<img class="thumb" src="${o.imgData}" alt="Muammo rasmi">`:""}
+   ${ACT.includes(o.status)?`<div class="mut">Usta: <a href="${tel(s.ph)}">${esc(s.ph)}</a></div>`:""}
+   ${o.reason?`<div class="mut">Sabab: ${esc(o.reason)}</div>`:""}
+   <div class="row" style="margin-top:8px">
+   ${o.status==="Tasdiqlash kutilmoqda"?`<button class="btn p" data-a="confirm" data-c="${o.code}">✓ Bajarilganini tasdiqlash</button><button class="btn d" data-a="dispute" data-c="${o.code}">Shikoyat</button>`:""}
+   ${(o.status==="Tasdiqlandi"||o.status==="Jarayonda")?(canCancel(o)?`<button class="btn" data-a="resch" data-c="${o.code}">Vaqtni ko‘chirish</button><button class="btn d" data-a="cancel" data-c="${o.code}">Bekor qilish</button>`:`<span class="mut">Boshlanishiga 2 soatdan kam qolgan: bekor qilib bo‘lmaydi (B04).</span>`):""}
+   ${o.status==="Bajarildi"?(rev?`<span class="tag">Baholangan</span>`:`<button class="btn p" data-a="review" data-c="${o.code}">Baho qoldirish</button>`)+`<button class="btn d" data-a="dispute" data-c="${o.code}">Shikoyat</button>`:""}
+   </div></div>`}).join(""):`<div class="c"><b>Buyurtmalar yo‘q.</b><div class="mut">Katalogdan mutaxassis tanlang.</div></div>`)
+   +(N.length?`<h2>Xabarnomalar</h2>${N.map(n=>`<div class="c mut">🔔 ${esc(n.txt)}</div>`).join("")}`:"");
 }
 
 function mpanel(){
   if(!S.spAuth){
     return `<div class="c" style="max-width:440px;margin:16px auto"><h2 style="margin-top:0">🔐 Mutaxassis kirishi (Q03)</h2>
     <p class="mut" style="margin-bottom:12px">Har kim usta paneliga kira olmasligi uchun PIN-kod talab qilinadi (standart demo PIN: <b>1234</b>).</p>
-    <div class="f"><label>Mutaxassisni tanlang</label><select id="loginSp">${DB.sp.map(x=>`<option value="${x.id}" ${x.id===S.spId?"selected":""}>${esc(x.n)} ${x.ver?"":"(tasdiqlanmagan)"}&lt;/option&gt;`).join("")}</select></div>
+    <div class="f"><label>Mutaxassisni tanlang</label><select id="loginSp">${DB.sp.map(x=>`<option value="${x.id}" ${x.id===S.spId?"selected":""}>${esc(x.n)} ${x.ver?"":"(tasdiqlanmagan)"}</option>`).join("")}</select></div>
     <div class="f"><label>PIN-kod</label><input id="loginPin" type="password" maxlength="6" placeholder="PIN-kodni kiriting"></div>
     <button class="btn p" data-a="mlogin">Kirish</button></div>`;
   }
   const s=SP(S.spId),L=DB.orders.filter(o=>o.sid===s.id).sort((a,b)=>(a.date+a.slot).localeCompare(b.date+b.slot)),N=DB.notes.filter(n=>n.who==="m:"+s.id).slice(0,4),revs=rv(s.id);
-  return `&lt;div class=&quot;row sp&quot;&gt;&lt;h1&gt;Mutaxassis paneli&lt;/h1&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;mut&quot; style=&quot;font-weight:700&quot;&gt;Admin tel: &lt;a href=&quot;${tel(DB.adminPhone)}&quot;&gt;${esc(DB.adminPhone)}&lt;/a&gt;&lt;/span&gt;&lt;button class=&quot;btn sm&quot; data-a=&quot;mchpinmodal&quot;&gt;🔐 Parolni o‘zgartirish&lt;/button&gt;&lt;button class=&quot;btn sm&quot; data-a=&quot;mlogout&quot;&gt;Chiqish&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
-  &lt;div class=&quot;c&quot;&gt;&lt;b&gt;${esc(s.n)}&lt;/b&gt; ${s.ver?`&lt;span class=&quot;tag&quot;&gt;✔ tasdiqlangan&lt;/span&gt;`:`&lt;span class=&quot;tag y&quot;&gt;tasdiqlanmagan&lt;/span&gt;`}${s.st!==&quot;active&quot;?`&lt;span class=&quot;tag r&quot;&gt;to‘xtatilgan&lt;/span&gt;`:&quot;&quot;}
-  &lt;div class=&quot;row&quot; style=&quot;margin-top:10px&quot;&gt;&lt;div style=&quot;max-width:220px&quot;&gt;&lt;label class=&quot;mut&quot;&gt;Bazaviy narx (so‘m)&lt;/label&gt;&lt;input id=&quot;pr&quot; type=&quot;number&quot; min=&quot;0&quot; step=&quot;5000&quot; value=&quot;${s.price}&quot;&gt;&lt;/div&gt;&lt;button class=&quot;btn p&quot; data-a=&quot;price&quot; style=&quot;align-self:end&quot;&gt;Saqlash&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
-  &lt;div class=&quot;c&quot;&gt;&lt;b&gt;Ish jadvali&lt;/b&gt;${dtabs()}&lt;div class=&quot;sl&quot;&gt;${SL.map((t,i)=&gt;{const st=sstate(s.id,S.date,i);
-   return `&lt;button class=&quot;s ${st===&quot;Yopiq&quot;?&quot;sh&quot;:&quot;&quot;}&quot; ${st===&quot;Band&quot;||st===&quot;o‘tgan&quot;?&quot;disabled&quot;:`data-tg=&quot;${i}&quot;`}&gt;${t} · ${st}&lt;/button&gt;`}).join(&quot;&quot;)}&lt;/div&gt;&lt;p class=&quot;mut&quot;&gt;Bosib vaqtni yoping yoki oching.&lt;/p&gt;&lt;/div&gt;
-  &lt;h2&gt;Buyurtmalar&lt;/h2&gt;${L.map(o=&gt;`&lt;div class=&quot;c&quot;&gt;&lt;div class=&quot;row sp&quot;&gt;&lt;b&gt;${o.code}&lt;/b&gt;&lt;span class=&quot;tag ${CLS[o.status]}&quot;&gt;${o.status}&lt;/span&gt;&lt;/div&gt;
-   &lt;div&gt;${lab(o.date)} · ${SL[o.slot]} · ${esc(o.svc)}&lt;/div&gt;&lt;div&gt;👤 ${esc(o.name)} · &lt;a href=&quot;${tel(o.phone)}&quot;&gt;${esc(o.phone)}&lt;/a&gt;&lt;/div&gt;
-   &lt;div class=&quot;mut&quot;&gt;📍 ${esc(o.dis)}, ${esc(o.addr)}&lt;/div&gt;&lt;div class=&quot;mut&quot;&gt;“${esc(o.desc)}”${o.img?&quot; · 🖼 &quot;+esc(o.img):&quot;&quot;}&lt;/div&gt;
-   ${o.imgData?`&lt;img class=&quot;thumb&quot; src=&quot;${o.imgData}&quot; alt=&quot;Mijoz rasmi&quot;&gt;`:&quot;&quot;}
-   ${o.reason?`&lt;div class=&quot;mut&quot;&gt;Sabab: ${esc(o.reason)}&lt;/div&gt;`:&quot;&quot;}
-   &lt;div class=&quot;row&quot; style=&quot;margin-top:8px&quot;&gt;
-   ${o.status===&quot;Tasdiqlandi&quot;?`&lt;button class=&quot;btn p&quot; data-a=&quot;start&quot; data-c=&quot;${o.code}&quot;&gt;Ishni boshlash&lt;/button&gt;`:&quot;&quot;}
-   ${o.status===&quot;Jarayonda&quot;?`&lt;button class=&quot;btn p&quot; data-a=&quot;finish&quot; data-c=&quot;${o.code}&quot;&gt;Ishni yakunlash (mijozga yuborish)&lt;/button&gt;`:&quot;&quot;}
-   ${o.status===&quot;Tasdiqlash kutilmoqda&quot;?`&lt;span class=&quot;mut&quot;&gt;Buyurtmachi tasdiqlashi kutilmoqda...&lt;/span&gt;`:&quot;&quot;}
-   ${(o.status===&quot;Tasdiqlandi&quot;||o.status===&quot;Jarayonda&quot;)?(canCancel(o)?`&lt;button class=&quot;btn d&quot; data-a=&quot;mcancel&quot; data-c=&quot;${o.code}&quot;&gt;Bekor qilish&lt;/button&gt;`:`&lt;span class=&quot;mut&quot;&gt;2 soatdan kam qolgan: bekor qilib bo‘lmaydi (B04)&lt;/span&gt;`):&quot;&quot;}
-   &lt;/div&gt;&lt;/div&gt;`).join(&quot;&quot;)||`&lt;div class=&quot;c mut&quot;&gt;Hozircha buyurtma yo‘q.&lt;/div&gt;`}
-  &lt;h2&gt;Sharhlarga javob yozish&lt;/h2&gt;
-  ${revs.map(v=&gt;`&lt;div class=&quot;c&quot;&gt;&lt;div class=&quot;row sp&quot;&gt;&lt;span&gt;${&quot;★&quot;.repeat(v.stars)} ${esc(v.text)}&lt;/span&gt;&lt;span class=&quot;mut&quot;&gt;${esc(v.date||&quot;&quot;)}&lt;/span&gt;&lt;/div&gt;
-   ${v.reply?`&lt;div class=&quot;reply&quot;&gt;&lt;b&gt;Sizning javobingiz:&lt;/b&gt; ${esc(v.reply)}&lt;/div&gt;`:`&lt;button class=&quot;btn sm&quot; style=&quot;margin-top:8px&quot; data-a=&quot;rreply&quot; data-id=&quot;${v.id}&quot;&gt;Javob yozish&lt;/button&gt;`}&lt;/div&gt;`).join(&quot;&quot;)||`&lt;div class=&quot;c mut&quot;&gt;Hali sharh yo‘q.&lt;/div&gt;`}
-  ${N.length?`&lt;h2&gt;Xabarnomalar&lt;/h2&gt;${N.map(n=&gt;`&lt;div class=&quot;c mut&quot;&gt;🔔 ${esc(n.txt)}&lt;/div&gt;`).join(&quot;&quot;)}`:&quot;&quot;}`;
+  return `<div class="row sp"><h1>Mutaxassis paneli</h1><div class="row"><span class="mut" style="font-weight:700">Admin tel: <a href="${tel(DB.adminPhone)}">${esc(DB.adminPhone)}</a></span><button class="btn sm" data-a="mchpinmodal">🔐 Parolni o‘zgartirish</button><button class="btn sm" data-a="mlogout">Chiqish</button></div></div>
+  <div class="c"><b>${esc(s.n)}</b> ${s.ver?`<span class="tag">✔ tasdiqlangan</span>`:`<span class="tag y">tasdiqlanmagan</span>`}${s.st!=="active"?`<span class="tag r">to‘xtatilgan</span>`:""}
+  <div class="row" style="margin-top:10px"><div style="max-width:220px"><label class="mut">Bazaviy narx (so‘m)</label><input id="pr" type="number" min="0" step="5000" value="${s.price}"></div><button class="btn p" data-a="price" style="align-self:end">Saqlash</button></div></div>
+  <div class="c"><b>Ish jadvali</b>${dtabs()}<div class="sl">${SL.map((t,i)=>{const st=sstate(s.id,S.date,i);
+   return `<button class="s ${st==="Yopiq"?"sh":""}" ${st==="Band"||st==="o‘tgan"?"disabled":`data-tg="${i}"`}>${t} · ${st}</button>`}).join("")}</div><p class="mut">Bosib vaqtni yoping yoki oching.</p></div>
+  <h2>Buyurtmalar</h2>${L.map(o=>`<div class="c"><div class="row sp"><b>${o.code}</b><span class="tag ${CLS[o.status]}">${o.status}</span></div>
+   <div>${lab(o.date)} · ${SL[o.slot]} · ${esc(o.svc)}</div><div>👤 ${esc(o.name)} · <a href="${tel(o.phone)}">${esc(o.phone)}</a></div>
+   <div class="mut">📍 ${esc(o.dis)}, ${esc(o.addr)}</div><div class="mut">“${esc(o.desc)}”${o.img?" · 🖼 "+esc(o.img):""}</div>
+   ${o.imgData?`<img class="thumb" src="${o.imgData}" alt="Mijoz rasmi">`:""}
+   ${o.reason?`<div class="mut">Sabab: ${esc(o.reason)}</div>`:""}
+   <div class="row" style="margin-top:8px">
+   ${o.status==="Tasdiqlandi"?`<button class="btn p" data-a="start" data-c="${o.code}">Ishni boshlash</button>`:""}
+   ${o.status==="Jarayonda"?`<button class="btn p" data-a="finish" data-c="${o.code}">Ishni yakunlash (mijozga yuborish)</button>`:""}
+   ${o.status==="Tasdiqlash kutilmoqda"?`<span class="mut">Buyurtmachi tasdiqlashi kutilmoqda...</span>`:""}
+   ${(o.status==="Tasdiqlandi"||o.status==="Jarayonda")?(canCancel(o)?`<button class="btn d" data-a="mcancel" data-c="${o.code}">Bekor qilish</button>`:`<span class="mut">2 soatdan kam qolgan: bekor qilib bo‘lmaydi (B04)</span>`):""}
+   </div></div>`).join("")||`<div class="c mut">Hozircha buyurtma yo‘q.</div>`}
+  <h2>Sharhlarga javob yozish</h2>
+  ${revs.map(v=>`<div class="c"><div class="row sp"><span>${"★".repeat(v.stars)} ${esc(v.text)}</span><span class="mut">${esc(v.date||"")}</span></div>
+   ${v.reply?`<div class="reply"><b>Sizning javobingiz:</b> ${esc(v.reply)}</div>`:`<button class="btn sm" style="margin-top:8px" data-a="rreply" data-id="${v.id}">Javob yozish</button>`}</div>`).join("")||`<div class="c mut">Hali sharh yo‘q.</div>`}
+  ${N.length?`<h2>Xabarnomalar</h2>${N.map(n=>`<div class="c mut">🔔 ${esc(n.txt)}</div>`).join("")}`:""}`;
 }
 
 function admin(){
@@ -357,65 +354,64 @@ function admin(){
   }
   const cnt=k=>DB.orders.filter(o=>o.status===k).length;
   const pending=DB.sp.filter(s=>!s.ver);
-  return `&lt;div class=&quot;row sp&quot;&gt;&lt;h1&gt;Admin panel&lt;/h1&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;mut&quot; style=&quot;font-weight:700&quot;&gt;Admin tel: ${esc(DB.adminPhone)}&lt;/span&gt;&lt;button class=&quot;btn sm&quot; data-a=&quot;achphonemodal&quot;&gt;📞 Tel almashtirish&lt;/button&gt;&lt;button class=&quot;btn sm&quot; data-a=&quot;achpinmodal&quot;&gt;🔐 Parolni o‘zgartirish&lt;/button&gt;&lt;button class=&quot;btn sm&quot; data-a=&quot;alogout&quot;&gt;Chiqish&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
-  &lt;div class=&quot;grid&quot;&gt;${[&quot;Tasdiqlandi&quot;,&quot;Jarayonda&quot;,&quot;Tasdiqlash kutilmoqda&quot;,&quot;Bajarildi&quot;,&quot;Bekor qilindi&quot;,&quot;Nizoli&quot;].map(k=&gt;`&lt;div class=&quot;c&quot;&gt;&lt;div class=&quot;mut&quot;&gt;${k}&lt;/div&gt;&lt;div class=&quot;big&quot;&gt;${cnt(k)}&lt;/div&gt;&lt;/div&gt;`).join(&quot;&quot;)}&lt;/div&gt;
-  &lt;p class=&quot;mut&quot; style=&quot;margin-top:8px&quot;&gt;Buyurtmachi telefoni va aniq manzili admin ro‘yxatida maskalanadi (B05).&lt;/p&gt;
+  return `<div class="row sp"><h1>Admin panel</h1><div class="row"><span class="mut" style="font-weight:700">Admin tel: ${esc(DB.adminPhone)}</span><button class="btn sm" data-a="achphonemodal">📞 Tel almashtirish</button><button class="btn sm" data-a="achpinmodal">🔐 Parolni o‘zgartirish</button><button class="btn sm" data-a="alogout">Chiqish</button></div></div>
+  <div class="grid">${["Tasdiqlandi","Jarayonda","Tasdiqlash kutilmoqda","Bajarildi","Bekor qilindi","Nizoli"].map(k=>`<div class="c"><div class="mut">${k}</div><div class="big">${cnt(k)}</div></div>`).join("")}</div>
+  <p class="mut" style="margin-top:8px">Buyurtmachi telefoni va aniq manzili admin ro‘yxatida maskalanadi (B05).</p>
 
-  &lt;h2&gt;📥 Yangi usta arizalari (Moderatsiya — ${pending.length} ta)&lt;/h2&gt;
-  ${pending.length?pending.map(s=&gt;`&lt;div class=&quot;c&quot;&gt;&lt;div class=&quot;row sp&quot;&gt;&lt;div&gt;&lt;b&gt;${esc(s.n)}&lt;/b&gt; &lt;span class=&quot;tag y&quot;&gt;Tasdiqlash kutilmoqda&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;button class=&quot;btn p sm&quot; data-a=&quot;ver&quot; data-id=&quot;${s.id}&quot;&gt;✓ Tasdiqlash&lt;/button&gt;&lt;button class=&quot;btn d sm&quot; data-a=&quot;rejmaster&quot; data-id=&quot;${s.id}&quot;&gt;✕ Rad etish&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
-   &lt;div class=&quot;mut&quot;&gt;${s.cats.map(esc).join(&quot;, &quot;)} · ${s.exp} yil · ${money(s.price)} · Hududlar: ${s.dis.map(esc).join(&quot;, &quot;)}&lt;/div&gt;
-   ${s.bio?`&lt;div class=&quot;mut&quot; style=&quot;margin-top:4px&quot;&gt;Izoh: “${esc(s.bio)}”&lt;/div&gt;`:&quot;&quot;}&lt;/div&gt;`).join(&quot;&quot;):`&lt;div class=&quot;c mut&quot;&gt;Yangi kutilayotgan usta arizalari yo‘q.&lt;/div&gt;`}
+  <h2>📥 Yangi usta arizalari (Moderatsiya — ${pending.length} ta)</h2>
+  ${pending.length?pending.map(s=>`<div class="c"><div class="row sp"><div><b>${esc(s.n)}</b> <span class="tag y">Tasdiqlash kutilmoqda</span></div><div class="row"><button class="btn p sm" data-a="ver" data-id="${s.id}">✓ Tasdiqlash</button><button class="btn d sm" data-a="rejmaster" data-id="${s.id}">✕ Rad etish</button></div></div>
+   <div class="mut">${s.cats.map(esc).join(", ")} · ${s.exp} yil · ${money(s.price)} · Hududlar: ${s.dis.map(esc).join(", ")}</div>
+   ${s.bio?`<div class="mut" style="margin-top:4px">Izoh: “${esc(s.bio)}”</div>`:""}</div>`).join(""):`<div class="c mut">Yangi kutilayotgan usta arizalari yo‘q.</div>`}
 
-  &lt;h2&gt;➕ Yangi mutaxassis qo‘shish (Admin)&lt;/h2&gt;
-  &lt;div class=&quot;c&quot;&gt;
-    &lt;div class=&quot;three&quot;&gt;
-      &lt;div class=&quot;f&quot;&gt;&lt;label&gt;F.I.Sh. *&lt;/label&gt;&lt;input id=&quot;adName&quot; placeholder=&quot;Masalan: Anvar Sobirov&quot;&gt;&lt;/div&gt;
-      &lt;div class=&quot;f&quot;&gt;&lt;label&gt;Telefon *&lt;/label&gt;&lt;input id=&quot;adPhone&quot; value=&quot;+998 &quot; placeholder=&quot;+998 90 123 45 67&quot;&gt;&lt;/div&gt;
-      &lt;div class=&quot;f&quot;&gt;&lt;label&gt;Xizmat toifasi *&lt;/label&gt;&lt;select id=&quot;adCat&quot;&gt;${opt(DB.cats,&quot;&quot;)}&lt;/select&gt;&lt;/div&gt;
-      &lt;div class=&quot;f&quot;&gt;&lt;label&gt;Tuman *&lt;/label&gt;&lt;select id=&quot;adDis&quot;&gt;${opt(DB.dis,&quot;&quot;)}&lt;/select&gt;&lt;/div&gt;
-      &lt;div class=&quot;f&quot;&gt;&lt;label&gt;Tajriba (yil) *&lt;/label&gt;&lt;input id=&quot;adExp&quot; type=&quot;number&quot; min=&quot;1&quot; value=&quot;3&quot;&gt;&lt;/div&gt;
-      &lt;div class=&quot;f&quot;&gt;&lt;label&gt;Narx (so‘m) *&lt;/label&gt;&lt;input id=&quot;adPrice&quot; type=&quot;number&quot; min=&quot;10000&quot; step=&quot;5000&quot; value=&quot;80000&quot;&gt;&lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div class=&quot;row&quot;&gt;&lt;div style=&quot;max-width:200px&quot;&gt;&lt;label class=&quot;mut&quot;&gt;Usta PIN-kodi (4–6 raqam)&lt;/label&gt;&lt;input id=&quot;adPin&quot; value=&quot;1234&quot; maxlength=&quot;6&quot;&gt;&lt;/div&gt;
-    &lt;button class=&quot;btn p&quot; style=&quot;align-self:end&quot; data-a=&quot;addmaster&quot;&gt;Mutaxassis qo‘shish&lt;/button&gt;&lt;/div&gt;
-  &lt;/div&gt;
+  <h2>➕ Yangi mutaxassis qo‘shish (Admin)</h2>
+  <div class="c">
+    <div class="three">
+      <div class="f"><label>F.I.Sh. *</label><input id="adName" placeholder="Masalan: Anvar Sobirov"></div>
+      <div class="f"><label>Telefon *</label><input id="adPhone" value="+998 " placeholder="+998 90 123 45 67"></div>
+      <div class="f"><label>Xizmat toifasi *</label><select id="adCat">${opt(DB.cats,"")}</select></div>
+      <div class="f"><label>Tuman *</label><select id="adDis">${opt(DB.dis,"")}</select></div>
+      <div class="f"><label>Tajriba (yil) *</label><input id="adExp" type="number" min="1" value="3"></div>
+      <div class="f"><label>Narx (so‘m) *</label><input id="adPrice" type="number" min="10000" step="5000" value="80000"></div>
+    </div>
+    <div class="row"><div style="max-width:200px"><label class="mut">Usta PIN-kodi (4–6 raqam)</label><input id="adPin" value="1234" maxlength="6"></div>
+    <button class="btn p" style="align-self:end" data-a="addmaster">Mutaxassis qo‘shish</button></div>
+  </div>
 
-  &lt;h2&gt;Buyurtmalarni boshqarish (RBAC)&lt;/h2&gt;
-  ${DB.orders.slice().reverse().map(o=&gt;{const s=SP(o.sid);return `&lt;div class=&quot;c&quot;&gt;&lt;div class=&quot;row sp&quot;&gt;&lt;b&gt;${o.code} · ${esc(s?s.n:&quot;&quot;)}&lt;/b&gt;&lt;span class=&quot;tag ${CLS[o.status]}&quot;&gt;${o.status}&lt;/span&gt;&lt;/div&gt;
-   &lt;div class=&quot;mut&quot;&gt;${lab(o.date)} · ${SL[o.slot]} · ${esc(o.svc)} · ${esc(o.dis)} · Mijoz tel: ${mask(o.phone)}&lt;/div&gt;
-   &lt;div class=&quot;row&quot; style=&quot;margin-top:8px&quot;&gt;
-   ${o.status!==&quot;Bekor qilindi&quot;&amp;&amp;o.status!==&quot;Bajarildi&quot;?`&lt;button class=&quot;btn d sm&quot; data-a=&quot;acancel&quot; data-c=&quot;${o.code}&quot;&gt;Bekor qilish&lt;/button&gt;`:&quot;&quot;}
-   ${o.status===&quot;Tasdiqlash kutilmoqda&quot;?`&lt;button class=&quot;btn p sm&quot; data-a=&quot;aconfirm&quot; data-c=&quot;${o.code}&quot;&gt;Bajarildi deb yopish&lt;/button&gt;`:&quot;&quot;}
-   &lt;/div&gt;&lt;/div&gt;`}).join(&quot;&quot;)||`&lt;div class=&quot;c mut&quot;&gt;Buyurtmalar yo‘q.&lt;/div&gt;`}
+  <h2>Buyurtmalarni boshqarish (RBAC)</h2>
+  ${DB.orders.slice().reverse().map(o=>{const s=SP(o.sid);return `<div class="c"><div class="row sp"><b>${o.code} · ${esc(s?s.n:"")}</b><span class="tag ${CLS[o.status]}">${o.status}</span></div>
+   <div class="mut">${lab(o.date)} · ${SL[o.slot]} · ${esc(o.svc)} · ${esc(o.dis)} · Mijoz tel: ${mask(o.phone)}</div>
+   <div class="row" style="margin-top:8px">
+   ${o.status!=="Bekor qilindi"&&o.status!=="Bajarildi"?`<button class="btn d sm" data-a="acancel" data-c="${o.code}">Bekor qilish</button>`:""}
+   ${o.status==="Tasdiqlash kutilmoqda"?`<button class="btn p sm" data-a="aconfirm" data-c="${o.code}">Bajarildi deb yopish</button>`:""}
+   </div></div>`}).join("")||`<div class="c mut">Buyurtmalar yo‘q.</div>`}
 
-  &lt;h2&gt;Toifa va hududlarni boshqarish (F09)&lt;/h2&gt;
-  &lt;div class=&quot;two&quot;&gt;
-    &lt;div class=&quot;c&quot;&gt;&lt;b&gt;Xizmat toifalari&lt;/b&gt;&lt;div class=&quot;row&quot; style=&quot;margin:8px 0&quot;&gt;${DB.cats.map(c=&gt;`&lt;span class=&quot;tag&quot;&gt;${esc(c)} &lt;button class=&quot;btn sm&quot; style=&quot;padding:0 5px;border:none;background:transparent&quot; data-a=&quot;delcat&quot; data-val=&quot;${esc(c)}&quot;&gt;×&lt;/button&gt;&lt;/span&gt;`).join(&quot;&quot;)}&lt;/div&gt;
-    &lt;div class=&quot;row&quot;&gt;&lt;input id=&quot;newCat&quot; placeholder=&quot;Yangi toifa...&quot; style=&quot;flex:1&quot;&gt;&lt;button class=&quot;btn p sm&quot; data-a=&quot;addcat&quot;&gt;Qo‘shish&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div class=&quot;c&quot;&gt;&lt;b&gt;Xizmat hududlari (tumanlar)&lt;/b&gt;&lt;div class=&quot;row&quot; style=&quot;margin:8px 0&quot;&gt;${DB.dis.map(d=&gt;`&lt;span class=&quot;tag&quot;&gt;${esc(d)} &lt;button class=&quot;btn sm&quot; style=&quot;padding:0 5px;border:none;background:transparent&quot; data-a=&quot;deldis&quot; data-val=&quot;${esc(d)}&quot;&gt;×&lt;/button&gt;&lt;/span&gt;`).join(&quot;&quot;)}&lt;/div&gt;
-    &lt;div class=&quot;row&quot;&gt;&lt;input id=&quot;newDis&quot; placeholder=&quot;Yangi tuman...&quot; style=&quot;flex:1&quot;&gt;&lt;button class=&quot;btn p sm&quot; data-a=&quot;adddis&quot;&gt;Qo‘shish&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
-  &lt;/div&gt;
+  <h2>Toifa va hududlarni boshqarish (F09)</h2>
+  <div class="two">
+    <div class="c"><b>Xizmat toifalari</b><div class="row" style="margin:8px 0">${DB.cats.map(c=>`<span class="tag">${esc(c)} <button class="btn sm" style="padding:0 5px;border:none;background:transparent" data-a="delcat" data-val="${esc(c)}">×</button></span>`).join("")}</div>
+    <div class="row"><input id="newCat" placeholder="Yangi toifa..." style="flex:1"><button class="btn p sm" data-a="addcat">Qo‘shish</button></div></div>
+    <div class="c"><b>Xizmat hududlari (tumanlar)</b><div class="row" style="margin:8px 0">${DB.dis.map(d=>`<span class="tag">${esc(d)} <button class="btn sm" style="padding:0 5px;border:none;background:transparent" data-a="deldis" data-val="${esc(d)}">×</button></span>`).join("")}</div>
+    <div class="row"><input id="newDis" placeholder="Yangi tuman..." style="flex:1"><button class="btn p sm" data-a="adddis">Qo‘shish</button></div></div>
+  </div>
 
-  &lt;h2&gt;Barcha mutaxassislar&lt;/h2&gt;${DB.sp.map(s=&gt;`&lt;div class=&quot;c row sp&quot;&gt;&lt;div&gt;&lt;b&gt;${esc(s.n)}&lt;/b&gt; &lt;span class=&quot;tag ${s.ver?&quot;&quot;:&quot;y&quot;}&quot;&gt;${s.ver?&quot;tasdiqlangan&quot;:&quot;tasdiqlanmagan&quot;}&lt;/span&gt;&lt;span class=&quot;tag ${s.st===&quot;active&quot;?&quot;&quot;:&quot;r&quot;}&quot;&gt;${s.st===&quot;active&quot;?&quot;faol&quot;:&quot;to‘xtatilgan&quot;}&lt;/span&gt;&lt;span class=&quot;mut&quot;&gt;asosli shikoyat: ${s.conf}&lt;/span&gt;&lt;/div&gt;
-   &lt;div class=&quot;row&quot;&gt;&lt;button class=&quot;btn sm&quot; data-a=&quot;asetpin&quot; data-id=&quot;${s.id}&quot;&gt;PIN almashtirish&lt;/button&gt;&lt;button class=&quot;btn sm&quot; data-a=&quot;ver&quot; data-id=&quot;${s.id}&quot;&gt;${s.ver?&quot;Tasdiqni olish&quot;:&quot;Tasdiqlash&quot;}&lt;/button&gt;&lt;button class=&quot;btn sm ${s.st===&quot;active&quot;?&quot;d&quot;:&quot;&quot;}&quot; data-a=&quot;sus&quot; data-id=&quot;${s.id}&quot;&gt;${s.st===&quot;active&quot;?&quot;Bloklash&quot;:&quot;Faollashtirish&quot;}&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`).join(&quot;&quot;)}
-  &lt;h2&gt;Shikoyatlar&lt;/h2&gt;${DB.disputes.map(d=&gt;`&lt;div class=&quot;c&quot;&gt;&lt;div class=&quot;row sp&quot;&gt;&lt;b&gt;${d.code}&lt;/b&gt;&lt;span class=&quot;tag ${d.st===&quot;Ochiq&quot;?&quot;y&quot;:&quot;&quot;}&quot;&gt;${d.st}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;mut&quot;&gt;${esc(SP(d.sid)?.n||&quot;&quot;)}: ${esc(d.reason)}&lt;/div&gt;
-   ${d.st===&quot;Ochiq&quot;?`&lt;div class=&quot;row&quot; style=&quot;margin-top:6px&quot;&gt;&lt;button class=&quot;btn d sm&quot; data-a=&quot;dok&quot; data-id=&quot;${d.id}&quot;&gt;Asosli&lt;/button&gt;&lt;button class=&quot;btn sm&quot; data-a=&quot;dno&quot; data-id=&quot;${d.id}&quot;&gt;Asossiz&lt;/button&gt;&lt;/div&gt;`:&quot;&quot;}&lt;/div&gt;`).join(&quot;&quot;)||`&lt;div class=&quot;c mut&quot;&gt;Shikoyat yo‘q.&lt;/div&gt;`}
-  &lt;h2&gt;Sharhlar moderatsiyasi&lt;/h2&gt;${DB.reviews.slice(-6).map(v=&gt;`&lt;div class=&quot;c row sp&quot;&gt;&lt;span&gt;${&quot;★&quot;.repeat(v.stars)} ${esc(v.text)} &lt;span class=&quot;mut&quot;&gt;(${esc(SP(v.sid)?.n||&quot;&quot;)} · ${esc(v.date||&quot;&quot;)})&lt;/span&gt;&lt;/span&gt;&lt;button class=&quot;btn sm&quot; data-a=&quot;hide&quot; data-id=&quot;${v.id}&quot;&gt;${v.hide?&quot;Ko‘rsatish&quot;:&quot;Yashirish&quot;}&lt;/button&gt;&lt;/div&gt;`).join(&quot;&quot;)}
-  &lt;h2&gt;Audit jurnali&lt;/h2&gt;${DB.audit.slice(0,10).map(a=&gt;`&lt;div class=&quot;mut&quot;&gt;${new Date(a.t).toLocaleTimeString(&quot;uz&quot;,{hour:&quot;2-digit&quot;,minute:&quot;2-digit&quot;})} · [${a.r}] ${esc(a.a)}&lt;/div&gt;`).join(&quot;&quot;)||`&lt;div class=&quot;mut&quot;&gt;Hozircha yozuv yo‘q.&lt;/div&gt;`}`;
+  <h2>Barcha mutaxassislar</h2>${DB.sp.map(s=>`<div class="c row sp"><div><b>${esc(s.n)}</b> <span class="tag ${s.ver?"":"y"}">${s.ver?"tasdiqlangan":"tasdiqlanmagan"}</span><span class="tag ${s.st==="active"?"":"r"}">${s.st==="active"?"faol":"to‘xtatilgan"}</span><span class="mut">asosli shikoyat: ${s.conf}</span></div>
+   <div class="row"><button class="btn sm" data-a="asetpin" data-id="${s.id}">PIN almashtirish</button><button class="btn sm" data-a="ver" data-id="${s.id}">${s.ver?"Tasdiqni olish":"Tasdiqlash"}</button><button class="btn sm ${s.st==="active"?"d":""}" data-a="sus" data-id="${s.id}">${s.st==="active"?"Bloklash":"Faollashtirish"}</button></div></div>`).join("")}
+  <h2>Shikoyatlar</h2>${DB.disputes.map(d=>`<div class="c"><div class="row sp"><b>${d.code}</b><span class="tag ${d.st==="Ochiq"?"y":""}">${d.st}</span></div><div class="mut">${esc(SP(d.sid)?.n||"")}: ${esc(d.reason)}</div>
+   ${d.st==="Ochiq"?`<div class="row" style="margin-top:6px"><button class="btn d sm" data-a="dok" data-id="${d.id}">Asosli</button><button class="btn sm" data-a="dno" data-id="${d.id}">Asossiz</button></div>`:""}</div>`).join("")||`<div class="c mut">Shikoyat yo‘q.</div>`}
+  <h2>Sharhlar moderatsiyasi</h2>${DB.reviews.slice(-6).map(v=>`<div class="c row sp"><span>${"★".repeat(v.stars)} ${esc(v.text)} <span class="mut">(${esc(SP(v.sid)?.n||"")} · ${esc(v.date||"")})</span></span><button class="btn sm" data-a="hide" data-id="${v.id}">${v.hide?"Ko‘rsatish":"Yashirish"}</button></div>`).join("")}
+  <h2>Audit jurnali</h2>${DB.audit.slice(0,10).map(a=>`<div class="mut">${new Date(a.t).toLocaleTimeString("uz",{hour:"2-digit",minute:"2-digit"})} · [${a.r}] ${esc(a.a)}</div>`).join("")||`<div class="mut">Hozircha yozuv yo‘q.</div>`}`;
 }
 
 const deny=()=>`<div class="c bad"><span class="tag r">403 · Ruxsat yo‘q</span><h2 style="margin:6px 0">Bu bo‘lim sizning rolingizga yopiq.</h2><p class="mut">RBAC nazorati (B05, AC07).</p><button class="btn p" data-go="catalog" style="margin-top:10px">Katalogga qaytish</button></div>`;
 
-/* ---- Modal ---- */
 let MD=null;
 function ask(o){MD={...o,txt:"",oldPin:"",err:""};drawMD()}
 function drawMD(){$("#ovh").innerHTML=MD?`<div class="ov"><div class="md" role="dialog" aria-modal="true"><h2 style="margin-top:0">${esc(MD.title)}</h2>
- ${MD.stars?`&lt;div class=&quot;f&quot;&gt;&lt;label&gt;Baho&lt;/label&gt;&lt;select id=&quot;ms&quot;&gt;${[5,4,3,2,1].map(n=>`<option value="${n}">${"★".repeat(n)}</option>`).join("")}&lt;/select&gt;&lt;/div&gt;`:""}
- ${MD.pinChange?`&lt;div class=&quot;f&quot;&gt;&lt;label&gt;Joriy PIN-kod&lt;/label&gt;&lt;input id=&quot;moPin&quot; type=&quot;password&quot; maxlength=&quot;6&quot; value=&quot;${esc(MD.oldPin)}&quot; placeholder=&quot;Joriy PIN&quot;&gt;&lt;/div&gt;
- &lt;div class=&quot;f&quot;&gt;&lt;label&gt;${esc(MD.label)}&lt;/label&gt;&lt;input id=&quot;mt&quot; type=&quot;password&quot; maxlength=&quot;6&quot; value=&quot;${esc(MD.txt)}&quot; placeholder=&quot;Yangi PIN (4–6 raqam)&quot;&gt;&lt;/div&gt;`
- :`&lt;div class=&quot;f&quot;&gt;&lt;label&gt;${esc(MD.label)}&lt;/label&gt;&lt;textarea id=&quot;mt&quot; rows=&quot;3&quot; maxlength=&quot;300&quot;&gt;${esc(MD.txt)}&lt;/textarea&gt;&lt;/div&gt;`}
- &lt;div class=&quot;er&quot;&gt;${esc(MD.err)}&lt;/div&gt;&lt;div class=&quot;row&quot; style=&quot;margin-top:10px&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;mx&quot;&gt;Yopish&lt;/button&gt;&lt;button class=&quot;btn p&quot; id=&quot;mo&quot;&gt;${esc(MD.ok)}&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`:&quot;&quot;;
- if(MD)(MD.pinChange?$(&quot;#moPin&quot;):$(&quot;#mt&quot;)).focus()}
+ ${MD.stars?`<div class="f"><label>Baho</label><select id="ms">${[5,4,3,2,1].map(n=>`<option value="${n}">${"★".repeat(n)}</option>`).join("")}</select></div>`:""}
+ ${MD.pinChange?`<div class="f"><label>Joriy PIN-kod</label><input id="moPin" type="password" maxlength="6" value="${esc(MD.oldPin)}" placeholder="Joriy PIN"></div>
+ <div class="f"><label>${esc(MD.label)}</label><input id="mt" type="password" maxlength="6" value="${esc(MD.txt)}" placeholder="Yangi PIN (4–6 raqam)"></div>`
+ :`<div class="f"><label>${esc(MD.label)}</label><textarea id="mt" rows="3" maxlength="300">${esc(MD.txt)}</textarea></div>`}
+ <div class="er">${esc(MD.err)}</div><div class="row" style="margin-top:10px"><button class="btn" id="mx">Yopish</button><button class="btn p" id="mo">${esc(MD.ok)}</button></div></div></div>`:"";
+ if(MD)(MD.pinChange?$("#moPin"):$("#mt")).focus()}
 
 function render(){
   document.body.dataset.role=S.role;$("#role").value=S.role;
@@ -434,7 +430,6 @@ function go(v){
   S.view=v;render();scrollTo(0,0);
 }
 
-/* ---- Usta arizasini yuborish ---- */
 function submitMasterApply(){
   DB=load();const e={},ph=digits(APP.phone),t=v=>String(v||"").trim();
   if(t(APP.name).length<3)e.name="F.I.Sh.ni to‘liq kiriting (kamida 3 harf).";
@@ -465,7 +460,6 @@ function submitMasterApply(){
   toast("Ariza yuborildi — Admin tasdiqlashi kutilmoqda");
 }
 
-/* ---- Buyurtma yuborish ---- */
 function submit(){
   DB=load();const s=SP(F.sid),e={},ph=digits(F.phone),t=n=>n.trim();
   if(t(F.name).length<3)e.name="F.I.Sh.ni to‘liq kiriting (kamida 3 harf).";
@@ -492,7 +486,6 @@ function submit(){
 const setSt=(code,st,reason)=>{DB=load();const o=DB.orders.find(x=>x.code===code);if(!o)return;o.status=st;if(reason)o.reason=reason;
   log(`${code}: ${st}`);note("c:"+o.owner,`${code} holati: ${st}`);note("m:"+o.sid,`${code} holati: ${st}`);save();render();toast("Holat yangilandi: "+st)};
 
-/* ---- Hodisalar ---- */
 document.addEventListener("click",e=>{
   const g=s=>e.target.closest(s);let x;
   if(g("#logoHome"))return go(S.role==="m"?"mpanel":S.role==="a"?"admin":"catalog");
@@ -627,6 +620,6 @@ window.addEventListener("storage",()=>{DB=load();if(!MD)render()});
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("p22theme",JSON.stringify(t))}catch{}$("#theme").textContent=t==="dark"?"☀️ Kunduzgi":"🌙 Tungi"}
 setTheme(ld("p22theme","light")==="dark"?"dark":"light");
 render();
-&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+</script>
+</body>
+</html>
