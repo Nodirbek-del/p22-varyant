@@ -1,0 +1,22 @@
+name: P22 CI — B01 Test & Release Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-b01:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodni yuklab olish (Checkout)
+        uses: actions/checkout@v4
+
+      - name: Node.js muhitini sozlash
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: B01 avtomatik testlarini ishga tushirish (T01 va T02)
+        run: node tests/booking.test.mjs
